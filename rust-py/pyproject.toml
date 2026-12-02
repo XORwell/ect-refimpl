@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.8,<2"]
+build-backend = "maturin"
+
+[project]
+name = "wimse-ect"
+version = "0.1.0"
+description = "Python bindings for the wimse-ect Rust reference implementation (draft-nennemann-wimse-ect)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "BSD-3-Clause"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Private :: Do Not Upload",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+# Cross-check against the independent Python refimpl (python).
+interop = ["pytest>=8", "PyJWT>=2.8.0", "cryptography>=42.0.0"]
+
+[tool.maturin]
+module-name = "wimse_ect._wimse_ect"
+python-source = "python"
+features = ["pyo3/abi3-py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["wimse_ect", "conftest"]

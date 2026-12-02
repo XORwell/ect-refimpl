@@ -1,0 +1,36 @@
+package ect
+
+import "errors"
+
+// Sentinel errors for programmatic handling and logging.
+var (
+	ErrPayloadRequired    = errors.New("ect: payload and privateKey required")
+	ErrKeyIDRequired      = errors.New("ect: KeyID required")
+	ErrInvalidTyp         = errors.New("ect: invalid typ parameter")
+	ErrProhibitedAlg      = errors.New("ect: prohibited algorithm")
+	ErrMissingKid         = errors.New("ect: missing kid")
+	ErrUnknownKey         = errors.New("ect: unknown key identifier")
+	ErrWITSubjectMismatch = errors.New("ect: issuer does not match WIT subject")
+	ErrAudienceMismatch   = errors.New("ect: audience does not include verifier")
+	ErrExpired            = errors.New("ect: token expired")
+	ErrIATTooOld          = errors.New("ect: iat too far in the past")
+	ErrIATInFuture        = errors.New("ect: iat in the future")
+	ErrMissingClaims      = errors.New("ect: missing required claims (jti, exec_act, pred)")
+	ErrReplay             = errors.New("ect: jti already seen (replay)")
+	ErrResolveKeyRequired = errors.New("ect: ResolveKey required")
+	ErrExtSize            = errors.New("ect: ext exceeds max size (4096 bytes)")
+	ErrExtDepth           = errors.New("ect: ext exceeds max nesting depth (5)")
+	ErrInvalidJTI         = errors.New("ect: jti must be UUID format")
+	ErrInvalidWID         = errors.New("ect: wid must be UUID format when set")
+	ErrPredLength         = errors.New("ect: pred exceeds max length")
+	ErrHashFormat         = errors.New("ect: inp_hash/out_hash must be unpadded base64url SHA-256 (43 chars)")
+	ErrDuplicateJTI       = errors.New("ect: task ID (jti) already exists")
+	ErrUnknownPredecessor = errors.New("ect: predecessor task not found")
+	ErrPredecessorTime    = errors.New("ect: predecessor task not earlier than current")
+	ErrCycle              = errors.New("ect: circular dependency or depth limit exceeded")
+	ErrWorkflowMismatch   = errors.New("ect: predecessor task belongs to another workflow")
+	ErrKeyRevoked         = errors.New("ect: signing key revoked")
+	ErrKeySubjectMismatch = errors.New("ect: issuer does not match the key's workload identity")
+	ErrExecStatus         = errors.New("ect: exec_status must be performed, intended, not_performed or unknown")
+	ErrStatusOutHash      = errors.New("ect: out_hash must be absent when exec_status is intended or unknown")
+)

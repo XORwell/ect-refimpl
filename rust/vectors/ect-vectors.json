@@ -1,0 +1,632 @@
+{
+  "cases": [
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "Root task, no parents",
+      "expected": "valid",
+      "name": "valid_root",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000015,
+          "profile": "live"
+        }
+      },
+      "description": "Child of valid_root; aud is an array, carries ect_ext",
+      "expected": "valid",
+      "name": "valid_child",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOlsic3BpZmZlOi8vZXhhbXBsZS5vcmcvdmVyaWZpZXIiLCJzcGlmZmU6Ly9leGFtcGxlLm9yZy9sZWRnZXIiXSwiZWN0X2V4dCI6eyJjb20uZXhhbXBsZS50cmFjZV9pZCI6ImFiYzEyMyJ9LCJleGVjX2FjdCI6InRhc2tfY2hpbGQiLCJleHAiOjE3OTAwMDA2MTAsImlhdCI6MTc5MDAwMDAxMCwiaW5wX2hhc2giOiIzNG96OUV3QTkxQkY0MDNISkUxbFhYaGMwRFZoZU0xdlFydGUzS0I5UkprIiwiaXNzIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvYWdlbnQvYSIsImp0aSI6IjQ0MDJhNTg4LTQzNDYtNTExNC1hNTdkLTdkNzk2M2Q1OWY3NCIsIm91dF9oYXNoIjoidjFlUTFmQW1mWG9HTnYwRW9IZjRTQ1BUdDUtU2hqR2c1ZjQycVRtQWRaYyIsInByZWQiOlsiODVjZjI3NTMtNjE4MS01Zjc0LWI1MjUtYzY2YWVjYzRjMTAwIl0sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.65ZOLE3YMtkokPnO-iXovNGrFdJBcnHMYItAPEaqBkMfMROd-yWskoLpbmCgShAnojiLk_urupKVoB7qsbXfvw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "typ is JWT instead of exec+jwt",
+      "expected": "bad_typ",
+      "name": "bad_typ",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.7fDJyV2HBfO04Vi4ycjA0MfPYmbFLYFEX_b4afj0N-25jKsKdFgA6suwBHnO24qTtE8PBxRHJQTaulbhZSbPSg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "Root task signed with the -00 typ wimse-exec+jwt, which verifiers must accept",
+      "expected": "valid",
+      "name": "valid_legacy_typ",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJ3aW1zZS1leGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.pgJNkSI3sW34-EmbFQ-ae67-DaBc2oiDjUmI6XOTY-palW4pN4TihcTvptRp7VAmIa9PgcwXEfqB-Xv__cz2_g"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "alg none",
+      "expected": "alg_not_allowed",
+      "name": "alg_none",
+      "token": "eyJhbGciOiJub25lIiwia2lkIjoidGVzdC1rZXktMSIsInR5cCI6ImV4ZWMrand0In0.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4xzPvnITV2Rlcoh1KfBQqOzgl6buUPaR9komkc3lOYycDROLGti9tECWNzRDxQjvOEzzpYZmxOcQ79jS3oCy8g"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "symmetric algorithm",
+      "expected": "alg_not_allowed",
+      "name": "alg_hs256",
+      "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.JO1RrlPzs1oRTPmwEBvJMuuz3L-WQFVgiq-WKr9HrjJEe9YcOVhXQJFnbJWz5_lUFWth08WfcQQEkR5r_ifggw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "kid not in the key set",
+      "expected": "unknown_kid",
+      "name": "unknown_kid",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6Im5vYm9keSIsInR5cCI6ImV4ZWMrand0In0.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.QKqJfDDYuC2n44ankp_EtpE1khvyPaDC_AEltqcHD15pFTRxiN02aQwqmgBypYHEyc6WCO1UTqWeSIZLhlfFHg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "payload replaced after signing",
+      "expected": "bad_signature",
+      "name": "bad_signature_payload",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19vdGhlciIsImV4cCI6MTc5MDAwMDYwMCwiaWF0IjoxNzkwMDAwMDAwLCJpbnBfaGFzaCI6IlA3NWg5UkxycUZpNXBsQlR6TjYwb283aThObjc3SEYtaWtUc1R1ejlySmsiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiYmVkMWJkZDYtMTVmMi01OTg3LThkNWYtMGJkYTY0OTc1MDRkIiwib3V0X2hhc2giOiJzbTZEZnNDZWNaUDZ2U01HdC0wMkN2MEZkSEw4YllKbzhmMzFrMldTN3hBIiwicHJlZCI6W10sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "signed by another key under the same kid",
+      "expected": "bad_signature",
+      "name": "bad_signature_impostor",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.qtZm3XmTikazr3h8HfZ5jzsAWFeRPMZ9OVOYWStzkQpWAyroXL5yaOOTETZsGctv4Z1E7oBOGLtG-laUbq2FeA"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "signing key is revoked",
+      "expected": "key_revoked",
+      "name": "key_revoked",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LXJldm9rZWQiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.hbqP2nxDnb-GCeYvs2wYgqit2ZD0-Zl6PLvZlOWrViy8cPkYnOIT5wfUOP3Li7rQE_GqqnmXaMcNqBRviBQJ_w"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "iss differs from the key's workload identity",
+      "expected": "issuer_mismatch",
+      "name": "issuer_mismatch",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19vdGhlcl9pc3MiLCJleHAiOjE3OTAwMDA2MDAsImlhdCI6MTc5MDAwMDAwMCwiaW5wX2hhc2giOiJmN2UyUlV6Z242a1pldGx3NzhGSmFPem8tdFEzT2NiYzdrenZ6UHFvZl9JIiwiaXNzIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvYWdlbnQvYiIsImp0aSI6IjlkZDQ4MmJmLTRjZTktNTlhZS1iYzJjLTdjYjEwZmQ2NzFmMCIsIm91dF9oYXNoIjoiS1ZPUEpXdmZsX2lDZjc0YVRCRmNSY2g5TV9LdkhIUDdkTkowUjFwOE5WTSIsInByZWQiOltdLCJ3aWQiOiI2MGRhZTNkOC1mMTFiLTUyOGUtOTgzYy04MDQ0MDlmNTAzZTAifQ.oE2swxA3EjM0245a7wi7YonNC9dVFIC9u3hOphz45ucBUX1evDJqiwFOf9RRQQ7BnfOGobzQ3BW3wBeUq-svWg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/other",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "verifier is not in aud (verifier: spiffe://example.org/other)",
+      "expected": "wrong_audience",
+      "name": "wrong_audience",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790001000,
+          "profile": "live"
+        }
+      },
+      "description": "verified live after exp + skew",
+      "expected": "expired",
+      "name": "expired_live",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1789999900,
+          "profile": "live"
+        }
+      },
+      "description": "verified live before iat - skew",
+      "expected": "iat_in_future",
+      "name": "iat_in_future",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "required claim missing",
+      "expected": "bad_claim",
+      "name": "missing_exec_act",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4cCI6MTc5MDAwMDYwMCwiaWF0IjoxNzkwMDAwMDAwLCJpbnBfaGFzaCI6IjZmSlRhWG5OQnBucmVrQXJRRGxWWEVBVXY2ZkFGemg1VHRfZ2tsTTEtbkUiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiODVjZjI3NTMtNjE4MS01Zjc0LWI1MjUtYzY2YWVjYzRjMTAwIiwib3V0X2hhc2giOiJEYVJwN1hDb0p4S1NTSnFRa2lWYU9pejF0TlR5cWg3SFpWeno4WkRPOUk4IiwicHJlZCI6W10sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.0526oSj9JruJABY8QiUYWSnc-9l-asGjbz_j8yISXRUJwREd41fmu2p2TmV0JB1vLovCfxC9YPNslqgpoVsrIw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "-00 payload: par instead of pred, so the required pred claim is missing",
+      "expected": "bad_claim",
+      "name": "draft00_par_claim",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJ3aW1zZS1leGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwYXIiOltdLCJ3aWQiOiI2MGRhZTNkOC1mMTFiLTUyOGUtOTgzYy04MDQ0MDlmNTAzZTAifQ.5WPMh-R6DEDPzVX-uxtCx1NmMWz1ysFK0kKltfvGu-bjHgaa1PxM18w-oAekRexStOHQP-OYu-6DfF8NQtZPlw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "inp_hash is not base64url SHA-256",
+      "expected": "bad_claim",
+      "name": "malformed_inp_hash",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoibm90LWEtaGFzaCIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.d2F_UjwFi-N6oAzACgJ1bQwMK5Yb8eVffFu8_OARipP2OuaWGIxzTUMHdF20jYDabbTi0cTr7Mlp1O5HSP-Vnw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "the store already holds this very token: accepted, not recorded a second time (DAG step 1)",
+      "expected": "valid",
+      "name": "repeated_presentation",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "a different ECT with the jti of an ECT in the store",
+      "expected": "duplicate_jti",
+      "name": "duplicate_jti",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza190d2luIiwiZXhwIjoxNzkwMDAwNjAxLCJpYXQiOjE3OTAwMDAwMDEsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.IhLCgL8HX-yzrRcVX13ZVj_214nBSdTtnmZapOFZrqfnU_UN_9gpjrzU3nh95rIpSR_AaxyOkZB7f1t-M2xQ0g"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "a different ECT with the jti of an ECT in the store, declaring another wid: jti is unique across the store",
+      "expected": "duplicate_jti",
+      "name": "duplicate_jti_other_workflow",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza190d2luIiwiZXhwIjoxNzkwMDAwNjAxLCJpYXQiOjE3OTAwMDAwMDEsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiMTk2ZDI2N2YtYmE0OC01NDZkLTk4ZWEtZTY2MmMzNzdjMGY3In0.gmejuTOjJxRxJFJPSjRUsHcIKMdsgRTc-jWFUpdC_iALPMiR6ymkav8sbyd9O8ZsMj0Q1GWAL2OtRVpM0yoN7A"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000015,
+          "profile": "live"
+        }
+      },
+      "description": "attempt record: exec_status intended, no out_hash",
+      "expected": "valid",
+      "name": "valid_attempt",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJpbnRlbmRlZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6IjBGaEtDc3RYSURDb3ZEZHBtdklMdEFhX2JSTktyWUlQcExvRHE4eFlDWmMiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiNzk0ZmZhYmItYzM5Yi01MGVhLWFjZWQtNTQwOWM1NTBlNGM1IiwicHJlZCI6WyI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.YU-1zl5YwLGXb7cf3P1PeAvhlLCrxexnAI-8kCes3UOxajSuifGRLZkYF23yenDT_hGq8XMC-2lY8kAcJma-xw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg",
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJpbnRlbmRlZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6IjBGaEtDc3RYSURDb3ZEZHBtdklMdEFhX2JSTktyWUlQcExvRHE4eFlDWmMiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiNzk0ZmZhYmItYzM5Yi01MGVhLWFjZWQtNTQwOWM1NTBlNGM1IiwicHJlZCI6WyI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.YU-1zl5YwLGXb7cf3P1PeAvhlLCrxexnAI-8kCes3UOxajSuifGRLZkYF23yenDT_hGq8XMC-2lY8kAcJma-xw"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000025,
+          "profile": "live"
+        }
+      },
+      "description": "unknown-outcome record for valid_attempt: exec_status unknown, no out_hash",
+      "expected": "valid",
+      "name": "valid_unknown_outcome",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJ1bmtub3duIiwiZXhwIjoxNzkwMDAwNjIwLCJpYXQiOjE3OTAwMDAwMjAsImlucF9oYXNoIjoiTnlZV3FRRnZWN2FmbmRwbVE1MXpJeVhyQkZxaTZjd19nQUNGMnZRa1poNCIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI5NTY1MjU2NC00YzFhLTViYzctODVhNC1lYzcyYzI4YmFlNTIiLCJwcmVkIjpbIjc5NGZmYWJiLWMzOWItNTBlYS1hY2VkLTU0MDljNTUwZTRjNSJdLCJ3aWQiOiI2MGRhZTNkOC1mMTFiLTUyOGUtOTgzYy04MDQ0MDlmNTAzZTAifQ.0iHwDMKQqtRUWyNQAmQZ3K0QoYjmBFF1SsU5Cfn0w17aV5eP02cuAdWqA4pR0kqcSAZdYctrHuGe1khRirSVmw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg",
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJpbnRlbmRlZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6IjBGaEtDc3RYSURDb3ZEZHBtdklMdEFhX2JSTktyWUlQcExvRHE4eFlDWmMiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiNzk0ZmZhYmItYzM5Yi01MGVhLWFjZWQtNTQwOWM1NTBlNGM1IiwicHJlZCI6WyI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.YU-1zl5YwLGXb7cf3P1PeAvhlLCrxexnAI-8kCes3UOxajSuifGRLZkYF23yenDT_hGq8XMC-2lY8kAcJma-xw"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000025,
+          "profile": "live"
+        }
+      },
+      "description": "outcome record for valid_attempt: exec_status not_performed",
+      "expected": "valid",
+      "name": "valid_not_performed",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJub3RfcGVyZm9ybWVkIiwiZXhwIjoxNzkwMDAwNjIwLCJpYXQiOjE3OTAwMDAwMjAsImlucF9oYXNoIjoiY2lMTU5qMGh6d19RYWN1SXlNRWE0dTZDUG5KUHdySXdNQk1OWm00SjVEayIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiJkMzE3MDc0Mi03OGJlLTVkYzgtYWNlMy04NTM0MGZiYzAzOTUiLCJvdXRfaGFzaCI6IjBzN2kyd1JFNktlQlhVYlBsa3ZzU2VfTkRNWUdUVWFSRjQ1c1FUQUEtdk0iLCJwcmVkIjpbIjc5NGZmYWJiLWMzOWItNTBlYS1hY2VkLTU0MDljNTUwZTRjNSJdLCJ3aWQiOiI2MGRhZTNkOC1mMTFiLTUyOGUtOTgzYy04MDQ0MDlmNTAzZTAifQ.Bh5c3qLqYTIZQKd0LCaI3u3aEedYQhoFNJMW40TYmO7gN7mpAjQ48GcUQ322toILfXOkKCYM3bw2CrM1AfM5ww"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000015,
+          "profile": "live"
+        }
+      },
+      "description": "exec_status intended together with out_hash",
+      "expected": "bad_claim",
+      "name": "attempt_with_out_hash",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoiaXNzdWVfcmVmdW5kIiwiZXhlY19zdGF0dXMiOiJpbnRlbmRlZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6IjBGaEtDc3RYSURDb3ZEZHBtdklMdEFhX2JSTktyWUlQcExvRHE4eFlDWmMiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiZTY2NmY4OTItOWJkZC01ODNiLThkYTUtZDAzMmM2NmY3MTllIiwib3V0X2hhc2giOiI2SXZxSnhVYWxUNWprQUcwNllNWkJCaGRYQ2RHOV9ZWDdhUjVLU3N4bWo0IiwicHJlZCI6WyI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.DAcBYLCSyEDSqSbVPkkn62x3463khjp4vAufU34GOGB1R29vlY6mlIKA0_iRE5pkp-ZfLUzbj4OaTEKk188X9w"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "exec_status has a value this document does not define",
+      "expected": "bad_claim",
+      "name": "bad_exec_status",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhlY19zdGF0dXMiOiJkb25lIiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.bh6ZUpmGk8_5FuhKdyZbPxRD7__j90MUKEY3ChJG60LaF_S9QJxKsd1jtHUeGc1av2kq1knyt1DLMKBCnwVnKg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "carries ath, the hash of an access token",
+      "expected": "valid",
+      "name": "valid_ath",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdGgiOiJaMVAzTGwtZTBKck9CcXpmYnJUWGpkOVpfbC1paVcxb2JuWk1XZFYxdzFzIiwiYXVkIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvdmVyaWZpZXIiLCJleGVjX2FjdCI6InRhc2tfd2l0aF9hdGgiLCJleHAiOjE3OTAwMDA2MDAsImlhdCI6MTc5MDAwMDAwMCwiaW5wX2hhc2giOiJqNU9jRkZBRjdVWVlOX3JmMTI3amY3a2g2Yk5HUkFacDRWbk9vZ3dmenY4IiwiaXNzIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvYWdlbnQvYSIsImp0aSI6IjVmY2MzMDkyLTkwNjMtNTM3NS05YjY0LTE5NDI2MGU3NDJkMiIsIm91dF9oYXNoIjoiR3RLNU43ZlNyaWtCSXlWa0xzdll5dzlKMDRHMlFyU2NjSndrUmd5M0c0byIsInByZWQiOltdLCJ3aWQiOiI2MGRhZTNkOC1mMTFiLTUyOGUtOTgzYy04MDQ0MDlmNTAzZTAifQ.qRe9pCE6Mdnyavn-oqpDwO7P78tjJX0XqbdPGFoCtj8aFEE2P1c7HHaUiWyE38NoBpqUZCAuYBB6VtzHsqaQUQ"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000005,
+          "profile": "live"
+        }
+      },
+      "description": "ath is not base64url SHA-256",
+      "expected": "bad_claim",
+      "name": "malformed_ath",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdGgiOiJub3QtYS1oYXNoIiwiYXVkIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvdmVyaWZpZXIiLCJleGVjX2FjdCI6InRhc2tfcm9vdCIsImV4cCI6MTc5MDAwMDYwMCwiaWF0IjoxNzkwMDAwMDAwLCJpbnBfaGFzaCI6IjZmSlRhWG5OQnBucmVrQXJRRGxWWEVBVXY2ZkFGemg1VHRfZ2tsTTEtbkUiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiODVjZjI3NTMtNjE4MS01Zjc0LWI1MjUtYzY2YWVjYzRjMTAwIiwib3V0X2hhc2giOiJEYVJwN1hDb0p4S1NTSnFRa2lWYU9pejF0TlR5cWg3SFpWeno4WkRPOUk4IiwicHJlZCI6W10sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.IFZAJ_T-agX3c8pzHbhHsF2EzCRRt_YxF85QkONp6ua0qGRD3FIx7QUhBPqvAVOAibjU07TEvZo7sYBLlhHoOQ"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "now": 1790000015,
+          "profile": "live"
+        }
+      },
+      "description": "parent not in the store",
+      "expected": "unknown_parent",
+      "name": "unknown_parent",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOlsic3BpZmZlOi8vZXhhbXBsZS5vcmcvdmVyaWZpZXIiLCJzcGlmZmU6Ly9leGFtcGxlLm9yZy9sZWRnZXIiXSwiZWN0X2V4dCI6eyJjb20uZXhhbXBsZS50cmFjZV9pZCI6ImFiYzEyMyJ9LCJleGVjX2FjdCI6InRhc2tfY2hpbGQiLCJleHAiOjE3OTAwMDA2MTAsImlhdCI6MTc5MDAwMDAxMCwiaW5wX2hhc2giOiIzNG96OUV3QTkxQkY0MDNISkUxbFhYaGMwRFZoZU0xdlFydGUzS0I5UkprIiwiaXNzIjoic3BpZmZlOi8vZXhhbXBsZS5vcmcvYWdlbnQvYSIsImp0aSI6IjQ0MDJhNTg4LTQzNDYtNTExNC1hNTdkLTdkNzk2M2Q1OWY3NCIsIm91dF9oYXNoIjoidjFlUTFmQW1mWG9HTnYwRW9IZjRTQ1BUdDUtU2hqR2c1ZjQycVRtQWRaYyIsInByZWQiOlsiODVjZjI3NTMtNjE4MS01Zjc0LWI1MjUtYzY2YWVjYzRjMTAwIl0sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.65ZOLE3YMtkokPnO-iXovNGrFdJBcnHMYItAPEaqBkMfMROd-yWskoLpbmCgShAnojiLk_urupKVoB7qsbXfvw"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19sYXRlX3BhcmVudCIsImV4cCI6MTc5MDAwMDkwMCwiaWF0IjoxNzkwMDAwMzAwLCJpbnBfaGFzaCI6IkUwUVFlY21GdzA5YVpTWDc5ajZsV1A3eHhVTFJ5YVotRy01MWhUbnA3Wk0iLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiNDNiZjU1MTAtNDVjOC01NDcwLTlkOWUtODM0YjFlOTkzMWE5Iiwib3V0X2hhc2giOiI0Y21xRTFiQkpXN0JrQjAxUFBiX1Q1RW5fZFlzUkdJbjk3cDNxT1QxRU53IiwicHJlZCI6W10sIndpZCI6IjYwZGFlM2Q4LWYxMWItNTI4ZS05ODNjLTgwNDQwOWY1MDNlMCJ9.5dTChh1kT4hofSNUpGZnUOysNlZZcLYhi9K2AJzbJ0TFWvS987-CCySgQB5yxYzHaUsFZlD79S9KAnvIQf2Xpw"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000305,
+          "profile": "live"
+        }
+      },
+      "description": "parent iat later than child iat + skew",
+      "expected": "parent_in_future",
+      "name": "parent_in_future",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19lYXJseV9jaGlsZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6Il9wdFQ3MW1nNWZJeDFoQW9MTFp3Z1l0Wk05bHh3Q1RVMGszRXdWWVdFOEUiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiMWYxZDZmZDgtMzgxMi01ZDQ2LWJmMWUtYTJiOTQ3MjRiMmEyIiwib3V0X2hhc2giOiJKUEV0X0lJWXFXZ2pTXy1RbjNweklzSUhWeXNUbkdUY1lSem9BVGF3RW1nIiwicHJlZCI6WyI0M2JmNTUxMC00NWM4LTU0NzAtOWQ5ZS04MzRiMWU5OTMxYTkiXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.mJ1OV2LMkjp9bN9ZzIiJ4kvYgAhi5sFjQLoW-XMZSulTsB5H2ciInhrC5h67ftiz-w4-Ck0k84pYGJ7T8qj02w"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [
+          "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+        ],
+        "skew": 30,
+        "time": {
+          "now": 1790000015,
+          "profile": "live"
+        }
+      },
+      "description": "parent valid_root is in workflow-1, the child declares workflow-2 (no deployment policy permits cross-workflow parents)",
+      "expected": "workflow_mismatch",
+      "name": "cross_workflow_parent",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19zdHJheV9jaGlsZCIsImV4cCI6MTc5MDAwMDYxMCwiaWF0IjoxNzkwMDAwMDEwLCJpbnBfaGFzaCI6InR2UzgtYkF4UkhUR2xZZ1duY3lnMjJaVUdIR1p4c3pFM2VEbV83Z3pDYTQiLCJpc3MiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy9hZ2VudC9hIiwianRpIjoiYTU0NjJjMmQtZTA2NC01YjExLWFkYTctNGU5OTdiNGU3MzZjIiwib3V0X2hhc2giOiJDblkwRklJbU1TdFJVbjNSRU9BQWh3VWx0Q3l5ZEowaVhZQU5idEpDOFNrIiwicHJlZCI6WyI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiXSwid2lkIjoiMTk2ZDI2N2YtYmE0OC01NDZkLTk4ZWEtZTY2MmMzNzdjMGY3In0.manrdKImj3vUuLE2Q-HODYgZVk9v_OgV4vEQ0cbs5edNWfOhmtJFzOmERV6Xkk8d6s00gyqQmBpuy4hDD9mABA"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "profile": "archival",
+          "recorded_at": 1790000060
+        }
+      },
+      "description": "expired now, but recorded within its lifetime (time checks against the ledger recording time, draft L3 Ledger Verification step 3)",
+      "expected": "valid",
+      "name": "archival_valid",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    },
+    {
+      "context": {
+        "audience": "spiffe://example.org/verifier",
+        "max_iat_age": 900,
+        "prior_now": 1790000400,
+        "prior_tokens": [],
+        "skew": 30,
+        "time": {
+          "profile": "archival",
+          "recorded_at": 1790000700
+        }
+      },
+      "description": "recorded after exp (time checks against the ledger recording time)",
+      "expected": "expired",
+      "name": "archival_expired",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRlc3Qta2V5LTEiLCJ0eXAiOiJleGVjK2p3dCJ9.eyJhdWQiOiJzcGlmZmU6Ly9leGFtcGxlLm9yZy92ZXJpZmllciIsImV4ZWNfYWN0IjoidGFza19yb290IiwiZXhwIjoxNzkwMDAwNjAwLCJpYXQiOjE3OTAwMDAwMDAsImlucF9oYXNoIjoiNmZKVGFYbk5CcG5yZWtBclFEbFZYRUFVdjZmQUZ6aDVUdF9na2xNMS1uRSIsImlzcyI6InNwaWZmZTovL2V4YW1wbGUub3JnL2FnZW50L2EiLCJqdGkiOiI4NWNmMjc1My02MTgxLTVmNzQtYjUyNS1jNjZhZWNjNGMxMDAiLCJvdXRfaGFzaCI6IkRhUnA3WENvSnhLU1NKcVFraVZhT2l6MXROVHlxaDdIWlZ6ejhaRE85STgiLCJwcmVkIjpbXSwid2lkIjoiNjBkYWUzZDgtZjExYi01MjhlLTk4M2MtODA0NDA5ZjUwM2UwIn0.4grcjFsD33Yu-TLvEKKY-tEs-ueuZFkbbuDsV39m-pv_pKcaBV676_iIJQzWW6W0z7FNZvImbRu1tJcZb6bSrg"
+    }
+  ],
+  "generator": "wimse-ect 0.1.0",
+  "impostor_private_jwk": {
+    "alg": "ES256",
+    "crv": "P-256",
+    "d": "MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzM",
+    "kid": "test-key-1",
+    "kty": "EC",
+    "use": "sig",
+    "x": "UadYCDOJjqGxg8vXNQpAmQeMbvHB4Y6XDNdoMDXyXn0",
+    "y": "ARBSJxKwtafP8IFoVIaYSpTmgx7axG5zYPqdg0p6gaE"
+  },
+  "jwks": {
+    "keys": [
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "kid": "test-key-1",
+        "kty": "EC",
+        "sub": "spiffe://example.org/agent/a",
+        "use": "sig",
+        "x": "AhfmF_C2RDkoJ4-WmZ5pojpPLBUr321s32bluAKC1O0",
+        "y": "GUp968uXcS0t2jyoWqh2Wlb0X8dYWZZS8ol8ZTBuV5Q"
+      },
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "kid": "test-key-revoked",
+        "kty": "EC",
+        "revoked": true,
+        "sub": "spiffe://example.org/agent/a",
+        "use": "sig",
+        "x": "1lqTl3yqPRsIGFL_V6eeRl8WYFdzBLrq1QXdOkhYnPM",
+        "y": "UBheiVNy32Ih6joTdVfkc_3bZ1XwW9UHw8Uz_OnJEoU"
+      }
+    ]
+  },
+  "note": "Test keys only. Private keys are included so the vectors can be regenerated; never use them elsewhere.",
+  "private_jwks": {
+    "keys": [
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "d": "ERERERERERERERERERERERERERERERERERERERERERE",
+        "kid": "test-key-1",
+        "kty": "EC",
+        "use": "sig",
+        "x": "AhfmF_C2RDkoJ4-WmZ5pojpPLBUr321s32bluAKC1O0",
+        "y": "GUp968uXcS0t2jyoWqh2Wlb0X8dYWZZS8ol8ZTBuV5Q"
+      },
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "d": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI",
+        "kid": "test-key-revoked",
+        "kty": "EC",
+        "use": "sig",
+        "x": "1lqTl3yqPRsIGFL_V6eeRl8WYFdzBLrq1QXdOkhYnPM",
+        "y": "UBheiVNy32Ih6joTdVfkc_3bZ1XwW9UHw8Uz_OnJEoU"
+      }
+    ]
+  },
+  "spec": "draft-nennemann-wimse-ect-01 (claim names pred/ect_ext/exec_status/ath, typ exec+jwt; the archival_* cases check time against the ledger recording time, as in L3 Ledger Verification)"
+}
