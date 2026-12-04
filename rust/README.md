@@ -42,7 +42,7 @@ let v = verify(&token, &keys, &VerifyOptions::live("spiffe://example.org/verifie
 ```
 
 - Time profiles: `Live { now }` (draft as written) and `Archival { recorded_at }` for verifying
-  archived ledgers after the tokens expired (an experimental extension, not part of the draft).
+  archived ledgers after the tokens expired (the time checks of the draft's "L3 Ledger Verification", step 3).
 - Keys: `KeyResolver` trait; `Jwks` gives a standalone profile without WIMSE infrastructure
   (`sub` per key binds it to a workload identity, `revoked` marks revoked keys).
 - Only ES256 (the draft's mandatory algorithm); symmetric algorithms and `none` are rejected.

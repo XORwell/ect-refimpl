@@ -9,9 +9,11 @@ ECT names the tasks it depended on in its `pred` claim, so the ECTs of a
 workflow form a directed acyclic graph. An ECT is a record. It does not
 authorize anything.
 
-The code follows revision -01 of the draft, which is in preparation. The
-revision on the datatracker is -00; the differences that matter for this code
-are listed under "Claim names" below.
+The code follows revision -01 of the draft, which has been on the datatracker
+since 3 December 2026:
+[draft-nennemann-wimse-ect-01](https://datatracker.ietf.org/doc/draft-nennemann-wimse-ect/01/).
+The differences from revision -00 that matter for this code are listed under
+"Claim names" below.
 
 ## Start here
 
@@ -129,7 +131,7 @@ interop/run.sh
 
 ## Claim names
 
-| -00 (datatracker) | This code (-01) |
+| -00 | -01 (this code) |
 |---|---|
 | `par` | `pred` |
 | `ext` | `ect_ext` |
@@ -151,6 +153,10 @@ interop/run.sh
 - The Rust crate has an experimental "archival" time profile for verifying
   ECTs from a ledger after they have expired. Go and Python check the same
   cases at the recording time.
+- The ledgers store tokens, not keys: `Ledger::verify_archive` takes the keys
+  from the caller. Retaining the verification material with each entry, which
+  the draft recommends for ledgers that are read after the credentials have
+  expired, is not implemented.
 - The replay caches are in memory. Several verifier instances need a shared
   store.
 
