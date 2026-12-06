@@ -15,6 +15,11 @@ since 3 December 2026:
 The differences from revision -00 that matter for this code are listed under
 "Claim names" below.
 
+One part is ahead of that revision. The refund example's handling of a request
+that is lost or arrives late, the tests for corrected outcome records and the
+test vector `valid_correcting_outcome` follow the author's working copy of the
+next revision, which is not on the datatracker yet and can still change.
+
 ## Start here
 
 The Rust crate in `rust/` is the main implementation. It has a runnable
@@ -25,6 +30,7 @@ Provider":
 cd rust
 cargo run --example refund                  # the response is lost: the refund took place
 cargo run --example refund -- request-lost  # the request is lost: it did not
+cargo run --example refund -- request-late  # the request arrives late: a correction
 ```
 
 Five workloads with their own keys record the eight tasks of the use case in a
@@ -47,15 +53,25 @@ fails. Its output for the default run starts like this:
      open attempts: none
 ```
 
+In `request-lost` the provider at first answers that it has no refund under
+the key. That is not yet a result, because the request can still arrive: the
+attempt stays open and the reservation held until the provider no longer
+accepts a request under the key. In `request-late` the refund is recorded as
+not performed too early and the reservation is released; when the request
+arrives after all, a correcting outcome record and a record of the late use of
+the limit follow (ten ledger entries instead of eight).
+
 The source is `rust/examples/refund.rs`, one file, written to be read from top
-to bottom.
+to bottom. [`rust/examples/refund.md`](rust/examples/refund.md) shows the
+three runs as sequence diagrams and record graphs, together with the states of
+an attempt and of a reservation.
 
 ## What is in this repository
 
 | Path | Content |
 |---|---|
 | `rust/` | Rust crate `wimse-ect`: issue, verify, DAG validation, hash-chained ledger, the refund example, and the generator of the shared test vectors |
-| `rust/vectors/ect-vectors.json` | 32 shared test vectors (9 valid, 23 invalid with the expected error code), with the test keys needed to regenerate them |
+| `rust/vectors/ect-vectors.json` | 33 shared test vectors (10 valid, 23 invalid with the expected error code), with the test keys needed to regenerate them |
 | `rust-py/` | Python binding of the Rust crate (PyO3, maturin) |
 | `go-lang/` | Go library and demo: create, verify, DAG validation, in-memory ledger. Shares no code with the Rust crate |
 | `python/` | Python library and demo with the same functions as the Go library. Shares no code with the Rust crate |
@@ -144,9 +160,11 @@ interop/run.sh
 - Prototypes. Assurance Level 2 (JWS, ES256) only. Level 1 (unsigned JSON) and
   the Level 3 commitment proofs and ledger receipts are not implemented.
 - The implementations validate `exec_status` and offer the lookup by
-  predecessor. Deciding which attempts are open is left to the caller
-  (`open_attempts` in the refund example shows how), and the shared vectors do
-  not cover the DAG patterns of attempt and outcome records.
+  predecessor. Deciding which attempts are open, and what the ledger states
+  about an attempt whose outcome record was corrected, is left to the caller
+  (`open_attempts` and `effect` in the refund example show how). Of the DAG
+  patterns of attempt and outcome records, the shared vectors contain only
+  single records.
 - The payment provider and the limit service in the refund example are
   simulated in the example file. The Go and Python demos show a plain
   two-task workflow, not the refund use case.

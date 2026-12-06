@@ -25,6 +25,7 @@ HASH = "n4bQgYhMfWWaL-qgxVrQFaO_TxsrC4Is0V1sFbDwCgg"
 ATTEMPT = "550e8400-e29b-41d4-a716-446655440401"
 UNKNOWN = "550e8400-e29b-41d4-a716-446655440402"
 OUTCOME = "550e8400-e29b-41d4-a716-446655440403"
+CORRECTION = "550e8400-e29b-41d4-a716-446655440404"
 WID = "b1c2d3e4-f5a6-4789-8bcd-ef0123456789"
 CO = CreateOptions(key_id="kid", validate_uuids=True)
 
@@ -139,3 +140,50 @@ def test_open_attempt_by_predecessor_lookup():
     assert not closed() and len(ledger.successors(ATTEMPT)) == 1
     record(payload(OUTCOME, STATUS_PERFORMED, now + 4, [ATTEMPT, UNKNOWN]), now + 5)
     assert closed() and len(ledger.successors(ATTEMPT)) == 2
+
+
+def effect(ledger: MemoryLedger, attempt: str, exec_act: str = "issue_refund") -> bool | None:
+    """The effect of an attempt as the ledger states it: True performed, False
+    not performed, None undetermined (the attempt is open, or its outcome
+    records that are not corrected contradict each other)."""
+    outcomes = [
+        s for s in ledger.successors(attempt)
+        if s.exec_act == exec_act and s.exec_status in (STATUS_PERFORMED, STATUS_NOT_PERFORMED)
+    ]
+    stated = {
+        o.exec_status == STATUS_PERFORMED
+        for o in outcomes
+        if not any(o.jti in other.pred for other in outcomes)
+    }
+    return stated.pop() if len(stated) == 1 else None
+
+
+def test_corrected_outcome_record_no_longer_states_the_effect():
+    key = generate_key()
+    now = int(time.time())
+
+    def record(ledger: MemoryLedger, p: Payload, at: int) -> None:
+        tok = create(p, key, CO)
+        ledger.append(tok, verify(tok, opts(key, ledger, at)).payload)
+
+    def refused_attempt() -> MemoryLedger:
+        ledger = MemoryLedger()
+        record(ledger, payload(ATTEMPT, STATUS_INTENDED, now), now + 1)
+        assert effect(ledger, ATTEMPT) is None
+        record(ledger, payload(OUTCOME, STATUS_NOT_PERFORMED, now + 2, [ATTEMPT]), now + 3)
+        assert effect(ledger, ATTEMPT) is False
+        return ledger
+
+    # A second outcome record that contradicts the first without naming it:
+    # the effect is undetermined.
+    split = refused_attempt()
+    record(split, payload(CORRECTION, STATUS_PERFORMED, now + 4, [ATTEMPT]), now + 5)
+    assert effect(split, ATTEMPT) is None
+
+    # A correcting outcome record names the one it corrects.
+    ledger = refused_attempt()
+    record(ledger, payload(CORRECTION, STATUS_PERFORMED, now + 4, [ATTEMPT, OUTCOME]), now + 5)
+    assert effect(ledger, ATTEMPT) is True
+    # The party that relied on the first record finds the correction by the
+    # lookup by predecessor.
+    assert [s.jti for s in ledger.successors(OUTCOME)] == [CORRECTION]

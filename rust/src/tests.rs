@@ -449,6 +449,64 @@ fn open_attempt_is_found_by_predecessor_lookup() {
     assert_eq!(ledger.successors(&attempt.jti).len(), 2);
 }
 
+/// The effect of an attempt as the ledger states it: `Some(true)` performed,
+/// `Some(false)` not performed, `None` undetermined (the attempt is open, or
+/// its outcome records that are not corrected contradict each other).
+fn effect(l: &Ledger, attempt: &Claims) -> Option<bool> {
+    let outcomes: Vec<Claims> = l
+        .successors(&attempt.jti)
+        .into_iter()
+        .map(|e| l.claims(&e.jti).expect("recorded"))
+        .filter(|c| {
+            c.exec_act == attempt.exec_act
+                && matches!(c.exec_status.as_deref(), Some("performed") | Some("not_performed"))
+        })
+        .collect();
+    let mut stated = outcomes
+        .iter()
+        .filter(|o| !outcomes.iter().any(|other| other.pred.contains(&o.jti)))
+        .map(|o| o.exec_status.as_deref() == Some("performed"));
+    let first = stated.next()?;
+    stated.all(|s| s == first).then_some(first)
+}
+
+#[test]
+fn corrected_outcome_record_no_longer_states_the_effect() {
+    let (s, keys) = setup();
+    let mut ledger = Ledger::new();
+    let wid = new_id();
+    let mut attempt = claims();
+    attempt.wid = Some(wid.clone());
+    attempt.exec_act = "issue_refund".into();
+    attempt.exec_status = Some("intended".into());
+    ledger.verify_and_append(&issue(&s, &attempt).unwrap(), &keys, &live(), NOW).unwrap();
+    let record = |l: &mut Ledger, status: &str, also: &[&str]| {
+        let mut c = claims();
+        c.wid = Some(wid.clone());
+        c.exec_act = "issue_refund".into();
+        c.exec_status = Some(status.into());
+        c.pred = std::iter::once(attempt.jti.as_str()).chain(also.iter().copied()).map(String::from).collect();
+        l.verify_and_append(&issue(&s, &c).unwrap(), &keys, &live(), NOW).unwrap();
+        c.jti
+    };
+    assert_eq!(effect(&ledger, &attempt), None);
+    let refused = record(&mut ledger, "not_performed", &[]);
+    assert_eq!(effect(&ledger, &attempt), Some(false));
+
+    // A second outcome record that contradicts the first without naming it:
+    // the effect is undetermined.
+    let mut split = Ledger::from_jsonl(&ledger.to_jsonl()).unwrap();
+    record(&mut split, "performed", &[]);
+    assert_eq!(effect(&split, &attempt), None);
+
+    // A correcting outcome record names the one it corrects.
+    let corrected = record(&mut ledger, "performed", &[&refused]);
+    assert_eq!(effect(&ledger, &attempt), Some(true));
+    // The party that relied on the first record finds the correction by
+    // the lookup by predecessor.
+    assert_eq!(ledger.successors(&refused).iter().map(|e| e.jti.as_str()).collect::<Vec<_>>(), [corrected.as_str()]);
+}
+
 #[test]
 fn archive_with_a_repeated_entry_is_rejected() {
     let (s, keys) = setup();

@@ -8,14 +8,14 @@ All four implementations are by the same author; this shows consistency between 
 
 ## 1. Shared test vectors
 
-`rust/vectors/ect-vectors.json`: 32 cases (9 valid, 23 invalid with an expected error code), generated and self-checked by the Rust crate. Each verifier must return the expected code for every case.
+`rust/vectors/ect-vectors.json`: 33 cases (10 valid, 23 invalid with an expected error code), generated and self-checked by the Rust crate. Each verifier must return the expected code for every case.
 
 | Verifier | Cases with the expected result |
 |---|---|
-| Rust (`rust`) | 32/32 |
-| Go (`go-lang`) | 32/32 |
-| Python (`python`) | 32/32 |
-| Python binding (`rust-py`) | 32/32 |
+| Rust (`rust`) | 33/33 |
+| Go (`go-lang`) | 33/33 |
+| Python (`python`) | 33/33 |
+| Python binding (`rust-py`) | 33/33 |
 
 Go and Python implement only the live time profile; they check the two `archival_*` cases live at the recording time, which gives the same result.
 

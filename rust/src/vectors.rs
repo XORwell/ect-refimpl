@@ -112,6 +112,11 @@ pub fn generate() -> Value {
     let mut refused = claims("refused", T0 + 20, &["attempt"]);
     refused.exec_act = "issue_refund".into();
     refused.exec_status = Some("not_performed".into());
+    let refused_t = issue(&k1, &refused).expect("valid");
+    // A correcting outcome record lists the attempt and the outcome record it corrects.
+    let mut correcting = claims("correcting", T0 + 30, &["attempt", "refused"]);
+    correcting.exec_act = "issue_refund".into();
+    correcting.exec_status = Some("performed".into());
     let mut attempt_out = attempt.to_json();
     attempt_out["jti"] = id("attempt_out").into();
     attempt_out["out_hash"] = hash_b64(b"output of attempt_out").into();
@@ -146,7 +151,8 @@ pub fn generate() -> Value {
         Case { name: "duplicate_jti_other_workflow", description: "a different ECT with the jti of an ECT in the store, declaring another wid: jti is unique across the store", token: issue(&k1, &twin_other_wid).expect("valid"), time: Time::Live(T0 + 5), prior: vec![root_t.clone()], expected: "duplicate_jti" },
         Case { name: "valid_attempt", description: "attempt record: exec_status intended, no out_hash", token: attempt_t.clone(), time: Time::Live(T0 + 15), prior: vec![root_t.clone()], expected: "valid" },
         Case { name: "valid_unknown_outcome", description: "unknown-outcome record for valid_attempt: exec_status unknown, no out_hash", token: issue(&k1, &unknown).expect("valid"), time: Time::Live(T0 + 25), prior: vec![root_t.clone(), attempt_t.clone()], expected: "valid" },
-        Case { name: "valid_not_performed", description: "outcome record for valid_attempt: exec_status not_performed", token: issue(&k1, &refused).expect("valid"), time: Time::Live(T0 + 25), prior: vec![root_t.clone(), attempt_t.clone()], expected: "valid" },
+        Case { name: "valid_not_performed", description: "outcome record for valid_attempt: exec_status not_performed", token: refused_t.clone(), time: Time::Live(T0 + 25), prior: vec![root_t.clone(), attempt_t.clone()], expected: "valid" },
+        Case { name: "valid_correcting_outcome", description: "outcome record that corrects valid_not_performed: exec_status performed, pred lists the attempt record and the corrected outcome record", token: issue(&k1, &correcting).expect("valid"), time: Time::Live(T0 + 35), prior: vec![root_t.clone(), attempt_t.clone(), refused_t.clone()], expected: "valid" },
         Case { name: "attempt_with_out_hash", description: "exec_status intended together with out_hash", token: issue_unchecked(&k1, &hdr("ES256", TYP, "test-key-1"), &attempt_out), time: Time::Live(T0 + 15), prior: vec![root_t.clone()], expected: "bad_claim" },
         Case { name: "bad_exec_status", description: "exec_status has a value this document does not define", token: issue_unchecked(&k1, &hdr("ES256", TYP, "test-key-1"), &bad_status), time: Time::Live(T0 + 5), prior: vec![], expected: "bad_claim" },
         Case { name: "valid_ath", description: "carries ath, the hash of an access token", token: issue(&k1, &with_ath).expect("valid"), time: Time::Live(T0 + 5), prior: vec![], expected: "valid" },

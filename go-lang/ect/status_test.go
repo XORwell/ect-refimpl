@@ -165,3 +165,88 @@ func TestOpenAttemptByPredecessorLookup(t *testing.T) {
 		t.Error("the outcome record must close the attempt")
 	}
 }
+
+// effect returns the effect of an attempt as the ledger states it. known is
+// false if the effect is undetermined: the attempt is open, or its outcome
+// records that are not corrected contradict each other.
+func effect(l *MemoryLedger, attempt, execAct string) (performed, known bool) {
+	var outcomes []*Payload
+	for _, s := range l.Successors(attempt) {
+		if s.ExecAct == execAct && (s.ExecStatus == StatusPerformed || s.ExecStatus == StatusNotPerformed) {
+			outcomes = append(outcomes, s)
+		}
+	}
+	seen := false
+	for _, o := range outcomes {
+		corrected := false
+		for _, other := range outcomes {
+			for _, p := range other.Pred {
+				if p == o.Jti {
+					corrected = true
+				}
+			}
+		}
+		if corrected {
+			continue
+		}
+		p := o.ExecStatus == StatusPerformed
+		if seen && p != performed {
+			return false, false
+		}
+		performed, seen = p, true
+	}
+	return performed, seen
+}
+
+func TestCorrectedOutcomeRecordNoLongerStatesTheEffect(t *testing.T) {
+	const tCorrection = "550e8400-e29b-41d4-a716-446655440404"
+	key, _ := GenerateKey()
+	now := time.Now().Unix()
+	co := CreateOptions{KeyID: "kid", ValidateUUIDs: true}
+	record := func(l *MemoryLedger, p *Payload, at int64) {
+		t.Helper()
+		tok, err := Create(p, key, co)
+		if err != nil {
+			t.Fatal(err)
+		}
+		v, err := Verify(tok, statusOpts(key, l, at))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := l.Append(tok, v.Payload); err != nil {
+			t.Fatal(err)
+		}
+	}
+	refusedAttempt := func() *MemoryLedger {
+		l := NewMemoryLedger()
+		record(l, statusPayload(tAttempt, StatusIntended, now), now+1)
+		if _, known := effect(l, tAttempt, "issue_refund"); known {
+			t.Error("the effect of an open attempt must be undetermined")
+		}
+		record(l, statusPayload(tOutcome, StatusNotPerformed, now+2, tAttempt), now+3)
+		if performed, known := effect(l, tAttempt, "issue_refund"); !known || performed {
+			t.Error("the outcome record must state that the action was not performed")
+		}
+		return l
+	}
+
+	// A second outcome record that contradicts the first without naming it:
+	// the effect is undetermined.
+	split := refusedAttempt()
+	record(split, statusPayload(tCorrection, StatusPerformed, now+4, tAttempt), now+5)
+	if _, known := effect(split, tAttempt, "issue_refund"); known {
+		t.Error("contradicting outcome records must leave the effect undetermined")
+	}
+
+	// A correcting outcome record names the one it corrects.
+	l := refusedAttempt()
+	record(l, statusPayload(tCorrection, StatusPerformed, now+4, tAttempt, tOutcome), now+5)
+	if performed, known := effect(l, tAttempt, "issue_refund"); !known || !performed {
+		t.Error("the correcting outcome record must state the effect")
+	}
+	// The party that relied on the first record finds the correction by the
+	// lookup by predecessor.
+	if s := l.Successors(tOutcome); len(s) != 1 || s[0].Jti != tCorrection {
+		t.Error("the correction must be found among the successors of the corrected record")
+	}
+}

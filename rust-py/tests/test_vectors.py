@@ -38,7 +38,7 @@ def _check(case: dict[str, Any], jwks: ect.Jwks) -> str:
 
 
 def test_case_count(vectors: dict[str, Any]) -> None:
-    assert len(vectors["cases"]) == 32
+    assert len(vectors["cases"]) == 33
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])

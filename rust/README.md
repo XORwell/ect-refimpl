@@ -24,11 +24,25 @@ prints and exits with an error if a check fails.
 ```bash
 cargo run --example refund                  # the response is lost: the refund took place
 cargo run --example refund -- request-lost  # the request is lost: it did not
+cargo run --example refund -- request-late  # the request arrives late: a correction
 ```
 
-The refund agent sees the same timeout in both runs. `open_attempts` in the example shows
-how a caller decides which attempts are open; the crate itself offers the lookup
-(`Ledger::successors`) and leaves that decision to the caller.
+The refund agent sees the same timeout in all runs. In `request-lost` the provider at first
+answers that it has no refund under the key. That is not yet a result, because the request
+can still arrive: the attempt stays open and the reservation held until the provider no
+longer accepts a request under the key. In `request-late` the deployment decides too early
+that the request is lost, records the refund as not performed and releases the reservation.
+The request then arrives, the reconciliation agent issues a correcting outcome record that
+lists the attempt and the record it corrects (task-409), and the limit service records the
+late use of the limit (task-410).
+
+[`examples/refund.md`](examples/refund.md) shows the three runs as sequence diagrams and
+record graphs, together with the states of an attempt and of a reservation.
+
+`open_attempts` and `effect` in the example show how a caller decides which attempts are
+open and what the ledger states about an attempt when outcome records were corrected. The
+crate itself offers the lookup (`Ledger::successors`) and leaves both decisions to the
+caller.
 
 ## Usage
 
